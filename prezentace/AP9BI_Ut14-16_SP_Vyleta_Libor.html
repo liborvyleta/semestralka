@@ -155,6 +155,23 @@
   .story { display: flex; gap: 6px; margin-top: 30px; flex-wrap: wrap; }
   .story span { font-size: 15px; font-weight: 700; padding: 5px 11px; border-radius: 8px; background: #fff; border: 1px solid var(--line); color: var(--muted); }
 
+  /* předposlední slide: příspěvek na LinkedInu s QR kódem */
+  .li-slide { flex: 1; display: flex; align-items: center; gap: 64px; }
+  .li-left { flex: 1; }
+  .li-lead { font-size: 26px; line-height: 1.5; color: var(--text); margin: 22px 0 0; max-width: 640px; }
+  .li-qr { display: flex; gap: 22px; align-items: center; margin-top: 36px; }
+  .li-qr img { width: 180px; height: 180px; flex: none; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+  .li-qr b { display: block; font-size: 24px; }
+  .li-qr span { display: block; font-size: 18px; color: var(--muted); margin-top: 6px; }
+  .li-post { display: block; width: 500px; flex: none; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px 18px; color: var(--text); text-decoration: none; box-shadow: 0 18px 40px #1e293522; }
+  .li-head { display: flex; gap: 12px; align-items: center; }
+  .li-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .li-head b { display: block; font-size: 20px; }
+  .li-head span { display: block; font-size: 14px; color: var(--muted); }
+  .li-text { font-size: 16px; line-height: 1.45; margin: 14px 0; }
+  .li-media { display: block; width: 100%; height: 520px; object-fit: contain; background: #05080c; border-radius: 8px; }
+  .li-tags { font-size: 14px; color: var(--accent-dk); margin-top: 12px; font-weight: 600; }
+
   /* řetězec */
   .pipe { display: flex; align-items: stretch; }
   .stage { flex: 1; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 22px 14px 18px; text-align: center; position: relative; }
@@ -936,7 +953,31 @@
     </div>
   </section>
 
-  <!-- 20 titul-konec -->
+  <!-- 20 linkedin: odkaz na příspěvek o diplomové práci -->
+  <section class="slide" data-id="linkedin">
+    <div class="li-slide">
+      <div class="li-left">
+        <div class="kicker">Navazuje diplomová práce</div>
+        <h2>Sledujte mě na <em>LinkedInu</em></h2>
+        <p class="li-lead">Průběžně tam přidávám, jak postupuje diplomová práce: auto v&nbsp;simulátoru CARLA, které řídí neuronová síť a&nbsp;hlídá samostatná pojistka s&nbsp;vlastní kamerovou percepcí.</p>
+        <div class="li-qr">
+          <img src="media/linkedin_qr.svg" alt="QR kód odkazu na příspěvek na LinkedInu">
+          <div><b>Naskenujte a&nbsp;podívejte se na video</b><span>příspěvek o diplomové práci, LinkedIn · Libor Výleta</span></div>
+        </div>
+      </div>
+      <a class="li-post" href="https://www.linkedin.com/posts/libor-vyleta_diplomovaprace-autonomnivozidla-umelainteligence-ugcPost-7533436690603098112-vJvX/" target="_blank" rel="noopener">
+        <div class="li-head">
+          <div class="li-avatar">LV</div>
+          <div><b>Libor Výleta</b><span>příspěvek na LinkedInu</span></div>
+        </div>
+        <div class="li-text"><b>Kdo vlastně drží volant?</b> V&nbsp;simulátoru CARLA stavím auto, ve kterém síť řídí a&nbsp;pojistka hlídá. Na volant nesahá, umí jen ubrat plyn a&nbsp;přidat brzdu.</div>
+        <video id="livid" class="ix li-media" src="media/linkedin_video.mp4" poster="media/linkedin_nahled.jpg" muted loop playsinline controls preload="metadata"></video>
+        <div class="li-tags">#diplomovaprace #autonomnivozidla #umelainteligence #CARLA</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 21 titul-konec -->
   <section class="slide title-slide" data-id="titul-konec">
     <div class="title-left">
       <div class="kicker">Semestrální práce · AP9BI</div>
@@ -1272,7 +1313,7 @@
 
   /* --- navigace --- */
   const slides = $$('.slide');
-  const deck = $('#deck'), vid = $('#vid');
+  const deck = $('#deck'), vid = $('#vid'), livid = $('#livid');
   let cur = 0;
   function fit() {
     const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
@@ -1292,6 +1333,10 @@
     if (vid) {
       if (slides[cur].contains(vid)) { try { vid.currentTime = 0; } catch (e) {} const p = vid.play(); if (p && p.catch) p.catch(() => {}); }
       else vid.pause();
+    }
+    if (livid) {  /* video z LinkedInu: samo bez zvuku, zvuk ovládáním ve videu */
+      if (slides[cur].contains(livid)) { const p = livid.play(); if (p && p.catch) p.catch(() => {}); }
+      else livid.pause();
     }
     try { history.replaceState(null, '', location.pathname + location.search + '#' + (cur + 1)); } catch (e) {}
   }
